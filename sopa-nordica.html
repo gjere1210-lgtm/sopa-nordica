@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sopa de Letras Nórdica</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#0f172a;
+color:white;
+}
+
+h1{
+margin-top:20px;
+}
+
+#grid{
+display:grid;
+grid-template-columns: repeat(12,40px);
+gap:4px;
+justify-content:center;
+margin-top:20px;
+}
+
+.cell{
+width:40px;
+height:40px;
+background:#1e293b;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+font-weight:bold;
+font-size:20px;
+}
+
+.selected{
+background:#22c55e;
+}
+
+#words{
+margin-top:20px;
+}
+
+#qr{
+margin-top:30px;
+background:white;
+display:inline-block;
+padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sopa de Letras – Cultura Nórdica</h1>
+
+<div id="grid"></div>
+
+<h3>Palabras a encontrar</h3>
+<div id="words"></div>
+
+<h3>Escanea el QR para unirte</h3>
+<div id="qr"></div>
+
+<script>
+
+const words = [
+"ODIN","THOR","VALHALLA","VIKINGO","RUNAS",
+"FREYA","LOKI","ASGARD","MIDGARD","RAGNAROK"
+];
+
+const size = 12;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+let grid = [];
+
+function createGrid(){
+for(let i=0;i<size;i++){
+grid[i]=[];
+for(let j=0;j<size;j++){
+grid[i][j]=letters[Math.floor(Math.random()*letters.length)];
+}
+}
+}
+
+function drawGrid(){
+const gridDiv = document.getElementById("grid");
+
+for(let i=0;i<size;i++){
+for(let j=0;j<size;j++){
+
+let cell = document.createElement("div");
+cell.className="cell";
+cell.innerText=grid[i][j];
+
+cell.onclick=()=>{
+cell.classList.toggle("selected");
+}
+
+gridDiv.appendChild(cell);
+
+}
+}
+}
+
+function drawWords(){
+const wordsDiv = document.getElementById("words");
+
+words.forEach(w=>{
+let span=document.createElement("div");
+span.innerText=w;
+wordsDiv.appendChild(span);
+});
+}
+
+function generateQR(){
+let url = window.location.href;
+
+new QRCode(document.getElementById("qr"), {
+text:url,
+width:200,
+height:200
+});
+}
+
+createGrid();
+drawGrid();
+drawWords();
+generateQR();
+
+</script>
+
+</body>
+</html>
